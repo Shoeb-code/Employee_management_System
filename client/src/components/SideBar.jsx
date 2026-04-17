@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import {useLocation} from 'react-router-dom'
-import { dummyProfileData } from '../assets/assets.js '
-import {  Divide, MenuIcon} from 'lucide-react'
+import { dummyProfileData } from '../assets/assets.js'
+import {  MenuIcon, UserIcon, XIcon} from 'lucide-react'
 
 const SideBar = () => {
     const { pathname } = useLocation()
@@ -18,6 +18,64 @@ const SideBar = () => {
           setMobileOpen(false)
         },
             [pathname])
+
+            const role= "" || "Employee"
+            const navItems=[{
+              name:"Dashboard"
+            }]
+
+ 
+            const sidebarConetent = (
+                 <>
+                    {/* Brand header */}
+                    <div className='px-5 pt-6 pb-5 border-white/6'>
+                        <div className='flex items-center justify-between'>
+                            <div className='flex items-center gap-3'>
+                              <UserIcon/>
+
+                              <div>
+                                <p className='font-semibold text-[13px] text-white tracking-wide'>Employee MS</p>
+                                <p className='text-[11px] text-slate-500 font-medium'>Management System</p>
+                               </div>
+
+                               </div>
+                               
+                               {/* close menu on mobile */}
+                               <button>
+                                <XIcon onClick={()=>setMobileOpen(false)} className='lg:hidden text-slate-400 hover:text-white p-1' size={20}/>
+                               </button>
+
+                        </div>
+
+                    </div>
+
+                    {/* User Profile Card */}
+                    {userName  && (
+                      <div className='mx-3 mt-4 mb-1 p-3 rounded-lg bg-white/3 border border-white/4'>
+                         <div className='flex items-center gap-3'>
+                              <div className='w-9 h-9 rounded-lg bg-slate-800
+                              flex items-center justify-center ring-1 ring-white/10 shrink-0'>
+                                <span className='text-slate-400 text-xs font-semibold'>
+                                  {userName.charAt(0).toUpperCase()}
+                                </span>
+                                </div>
+                                <div className='min-w-0'>
+                                  <p className='text-[13px] font-medium text-slate-200
+                                  truncate'>{userName}</p>
+                                  <p className='text-[11px] text-slate-500 truncate'>{role==='ADMIN' ? "Administerator" :"Employee"}</p>
+                                </div>
+                         </div>
+
+                      </div>
+                    )}
+
+                    {/* Section label */}
+                    <div className='px-5 pt-5 pb-2'>
+                      <p className='text-[10px] font-semibold uppercase tracking-[0.12]
+                      text-slate-500'>Navigation</p>
+                    </div>
+                 </>
+            )
 
 
 
@@ -37,8 +95,18 @@ const SideBar = () => {
          backdrop-blur-sm z-40' onClick={()=>setMobileOpen(false)}/>}
 
          {/* sidebar desktop */}
-         <aside>
-            
+         <aside className='hidden lg:flex flex-col h-full w-[260px]
+          bg-linear-to-b from-slate-900 via-slate-900 to-slate-950 text-white
+          shrink-0 border-r border-white/4'>
+            {sidebarConetent}
+         </aside>
+
+         {/* Sidebar for mobile  */}
+         <aside className={`lg:hidden fixed inset-y-0 left-0 w-72 bg-linear-to-b
+          from-slate-900 via-slate-900  to-slate-950 text-white
+          z-50 flex flex-col transform transition-transform duration-300
+          ${mobileOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+
          </aside>
     </>
   )
